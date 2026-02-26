@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { Fingerprint, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { FloatingDots } from '../components/FloatingDots';
 
 export const Login = () => {
     const { login } = useAuth();
@@ -9,106 +10,144 @@ export const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [role, setRole] = useState<'USER' | 'ADMIN1' | 'SUPERADMIN' | 'CUSTOMER_SUPPORT'>('USER');
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const dummyToken = 'eyJhbGciOi...';
-        login(dummyToken, {
-            id: 1,
-            name: 'System Admin',
-            email,
-            role: role
-        });
-
+        setError('');
+        if (!email || !password) { setError('Please fill all fields.'); return; }
+        setLoading(true);
+        await new Promise(r => setTimeout(r, 600)); // simulate network
+        login('demo-token', { id: 1, name: 'Alex Johnson', email, role });
+        setLoading(false);
         if (role === 'SUPERADMIN') navigate('/admin/organizations');
         else if (role === 'CUSTOMER_SUPPORT') navigate('/support/view/1');
         else navigate('/dashboard');
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#03040b] font-sans">
-            {/* Immersive Deep Space / Node Background Effect */}
-            <div className="absolute inset-0 z-0">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-900/20 blur-[150px] rounded-full mix-blend-screen animate-pulse" />
-                <div className="absolute top-[20%] left-[80%] -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-fuchsia-900/10 blur-[120px] rounded-full mix-blend-screen" />
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay" />
-            </div>
+        <div className="min-h-screen flex bg-[#f1f5f9] relative overflow-hidden" style={{ fontFamily: 'DM Sans' }}>
+            <FloatingDots />
 
-            <div className="z-10 w-full max-w-lg p-6">
-                <div className="glass-panel backdrop-blur-3xl border border-white/10 rounded-3xl p-10 md:p-14 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+            {/* Minimal top nav strip — like PM */}
+            <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-sm border-b border-slate-200">
+                <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-md bg-[#162f3e]">
+                        <span className="text-white font-bold text-sm">≡</span>
+                    </div>
+                    <div>
+                        <span className="font-bold text-[#162f3e] text-sm" style={{ fontFamily: 'Poppins' }}>TenderMatch</span>
+                        <span className="text-[10px] text-[#c41230] font-medium ml-1.5" style={{ fontFamily: 'DM Sans' }}>Live & Listening!</span>
+                    </div>
+                </div>
+                <div className="hidden md:flex items-center gap-8">
+                    {['Services', 'Case Studies', 'Products', 'Company', 'Contact'].map(link => (
+                        <a key={link} href="#" className="text-sm text-[#475569] hover:text-[#162f3e] font-medium transition-colors" style={{ fontFamily: 'DM Sans' }}>
+                            {link}
+                        </a>
+                    ))}
+                </div>
+                <button className="pm-btn-primary text-sm py-2.5 px-5">
+                    Resources
+                </button>
+            </nav>
 
-                    <div className="absolute -top-32 -right-32 w-64 h-64 bg-indigo-500/20 blur-[60px] rounded-full" />
+            {/* Main centered content */}
+            <div className="flex-1 flex flex-col items-center justify-center px-4 pt-20 pb-12 z-10">
+                {/* Hero headline — PM style */}
+                <div className="text-center mb-12 max-w-3xl">
+                    <p className="pm-badge mb-5">AI-Powered Matching Engine</p>
+                    <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-4 text-[#162f3e]" style={{ fontFamily: 'Poppins' }}>
+                        We Make AI Work
+                    </h1>
+                    <h1 className="text-5xl md:text-6xl font-bold text-[#c41230] mb-6 leading-tight" style={{ fontFamily: 'Poppins' }}>
+                        For Your Business
+                    </h1>
+                    <p className="text-lg text-[#475569] max-w-xl mx-auto leading-relaxed" style={{ fontFamily: 'DM Sans' }}>
+                        TenderMatch uses GenAI to intelligently profile vendors, parse tenders, and deliver high-confidence matches — automatically.
+                    </p>
+                </div>
 
-                    <div className="relative z-10">
-                        <div className="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mb-8 shadow-inner shadow-white/5 relative">
-                            <div className="absolute inset-0 bg-indigo-500/20 blur-xl rounded-2xl" />
-                            <Fingerprint className="w-8 h-8 text-indigo-400 relative z-10" />
+                {/* Login card */}
+                <div className="w-full max-w-md">
+                    <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 md:p-10">
+                        <div className="mb-8">
+                            <h2 className="text-2xl font-bold text-[#162f3e] mb-1" style={{ fontFamily: 'Poppins' }}>Sign In to Portal</h2>
+                            <p className="text-sm text-[#475569]" style={{ fontFamily: 'DM Sans' }}>Access your TenderMatch dashboard</p>
                         </div>
 
-                        <h2 className="text-3xl font-heading font-bold text-white tracking-tight mb-2">
-                            Authentication Portal
-                        </h2>
-                        <p className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-10">
-                            Parallel Minds <span className="text-indigo-500">•</span> Security Level 4
-                        </p>
+                        {error && (
+                            <div className="mb-5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-sm text-[#c41230]" style={{ fontFamily: 'DM Sans' }}>
+                                {error}
+                            </div>
+                        )}
 
-                        <form className="space-y-6" onSubmit={handleSubmit}>
-                            <div className="space-y-5">
-                                <div>
-                                    <label className="block text-xs font-mono text-gray-500 uppercase tracking-widest mb-2">Operator ID</label>
-                                    <input
-                                        type="email"
-                                        required
-                                        className="block w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all font-sans shadow-inner"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        placeholder="sysadmin@parallel-minds.com"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-mono text-gray-500 uppercase tracking-widest mb-2">Access Code</label>
-                                    <input
-                                        type="password"
-                                        required
-                                        className="block w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all font-sans shadow-inner font-mono tracking-widest"
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        placeholder="••••••••••••"
-                                    />
-                                </div>
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div>
+                                <label className="block text-xs font-semibold text-[#162f3e] mb-1.5 uppercase tracking-wide" style={{ fontFamily: 'Poppins' }}>Email Address</label>
+                                <input
+                                    type="email"
+                                    required
+                                    value={email}
+                                    onChange={e => setEmail(e.target.value)}
+                                    placeholder="you@company.com"
+                                    className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#162f3e] placeholder:text-slate-400 focus:outline-none focus:border-[#c41230] focus:ring-2 focus:ring-[#c41230]/10 transition-all bg-slate-50"
+                                    style={{ fontFamily: 'DM Sans' }}
+                                />
+                            </div>
 
-                                <div className="pt-2">
-                                    <label className="block text-xs font-mono text-gray-500 uppercase tracking-widest mb-2">Clearance Protocol</label>
-                                    <div className="relative">
-                                        <select
-                                            className="appearance-none block w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-gray-300 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all font-sans shadow-inner"
-                                            value={role}
-                                            onChange={(e) => setRole(e.target.value as any)}
-                                        >
-                                            <option value="USER" className="bg-black text-white">L1 - Basic Operator</option>
-                                            <option value="ADMIN1" className="bg-black text-white">L2 - Organization Manager</option>
-                                            <option value="SUPERADMIN" className="bg-black text-white">L0 - Root Access</option>
-                                            <option value="CUSTOMER_SUPPORT" className="bg-black text-white">L3 - Service Terminal</option>
-                                        </select>
-                                        <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-                                            <ChevronRight className="w-4 h-4 text-gray-500 rotate-90" />
-                                        </div>
-                                    </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-[#162f3e] mb-1.5 uppercase tracking-wide" style={{ fontFamily: 'Poppins' }}>Password</label>
+                                <input
+                                    type="password"
+                                    required
+                                    value={password}
+                                    onChange={e => setPassword(e.target.value)}
+                                    placeholder="••••••••"
+                                    className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#162f3e] placeholder:text-slate-400 focus:outline-none focus:border-[#c41230] focus:ring-2 focus:ring-[#c41230]/10 transition-all bg-slate-50"
+                                    style={{ fontFamily: 'DM Sans' }}
+                                />
+                            </div>
+
+                            {/* Role selector — PM vertical tab style for demo */}
+                            <div>
+                                <label className="block text-xs font-semibold text-[#162f3e] mb-1.5 uppercase tracking-wide" style={{ fontFamily: 'Poppins' }}>Access Level (Demo)</label>
+                                <div className="relative">
+                                    <select
+                                        value={role}
+                                        onChange={e => setRole(e.target.value as any)}
+                                        className="w-full appearance-none border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#162f3e] bg-slate-50 focus:outline-none focus:border-[#c41230] focus:ring-2 focus:ring-[#c41230]/10 transition-all"
+                                        style={{ fontFamily: 'DM Sans' }}
+                                    >
+                                        <option value="USER">User — Vendor Employee</option>
+                                        <option value="ADMIN1">Admin — Organization Owner</option>
+                                        <option value="SUPERADMIN">Superadmin — Platform Owner</option>
+                                        <option value="CUSTOMER_SUPPORT">Customer Support</option>
+                                    </select>
+                                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                                 </div>
                             </div>
 
-                            <div className="pt-6">
-                                <button
-                                    type="submit"
-                                    className="group relative w-full flex justify-center py-4 px-4 border border-transparent rounded-xl shadow-lg bg-white text-black hover:bg-gray-100 focus:outline-none transition-all font-heading font-bold tracking-wide uppercase overflow-hidden"
-                                >
-                                    <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/0 via-indigo-500/10 to-transparent group-hover:translate-x-full transition-transform duration-1000" />
-                                    Initialize Link
-                                </button>
-                            </div>
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="pm-btn-primary w-full mt-2 py-3.5 text-base rounded-xl justify-center disabled:opacity-70"
+                            >
+                                {loading ? 'Signing In…' : (
+                                    <>Choose Your Launch Mode <ArrowRight className="w-4 h-4" /></>
+                                )}
+                            </button>
                         </form>
                     </div>
                 </div>
+            </div>
+
+            {/* Scroll-spy dots (decorative) — PM right-side nav */}
+            <div className="fixed right-5 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-50">
+                {[1, 2, 3, 4, 5, 6].map((_, i) => (
+                    <div key={i} className={`w-2.5 h-2.5 rounded-full ${i === 0 ? 'bg-[#c41230]' : 'bg-slate-300'}`} />
+                ))}
             </div>
         </div>
     );

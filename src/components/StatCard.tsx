@@ -1,27 +1,26 @@
-export const StatCard = ({ title, value, subtext, icon: Icon, colorClass }: any) => {
+interface StatCardProps {
+    title: string;
+    value: string | number;
+    subtext: string;
+    icon: React.ElementType;
+}
+
+export const StatCard = ({ title, value, subtext, icon: Icon }: StatCardProps) => {
     return (
-        <div className="glass-panel group relative rounded-2xl p-6 overflow-hidden">
-            {/* Background radial highlight */}
-            <div className={`absolute -top-10 -right-10 w-32 h-32 blur-3xl opacity-20 rounded-full transition-opacity group-hover:opacity-40 ${colorClass.split(' ')[0]}`} />
-
-            <div className="relative z-10 flex items-center mb-4">
-                <div className={`p-3 rounded-xl bg-gradient-to-br from-white/10 to-transparent border border-white/5 ${colorClass}`}>
-                    <Icon className="w-5 h-5 text-current drop-shadow-[0_0_8px_currentColor]" />
-                </div>
-                <h3 className="ml-4 text-sm font-medium tracking-wide text-gray-400 font-sans uppercase">{title}</h3>
+        <div className="pm-card group">
+            {/* Icon box — red background like PM */}
+            <div className="pm-icon-box mb-5">
+                <Icon className="w-5 h-5" />
             </div>
 
-            <div className="relative z-10">
-                <p className="text-4xl font-bold font-heading text-white tracking-tight drop-shadow-md">
-                    {value}
-                </p>
-                <div className="mt-2 flex items-center text-xs font-mono">
-                    <span className="text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-sm border border-emerald-500/20">{subtext}</span>
-                </div>
+            <div>
+                <p className="text-sm font-medium text-[#475569] mb-1" style={{ fontFamily: 'DM Sans' }}>{title}</p>
+                <p className="text-3xl font-bold text-[#162f3e] mb-1" style={{ fontFamily: 'Poppins' }}>{value}</p>
+                <p className="text-xs text-slate-400" style={{ fontFamily: 'DM Sans' }}>{subtext}</p>
             </div>
 
-            {/* Glowing border effect mapped to pseudo elements via glow-border utility */}
-            <div className="absolute inset-0 rounded-2xl border-2 border-transparent pointer-events-none group-hover:border-indigo-500/20 transition-all duration-500" />
+            {/* Bottom accent line on hover */}
+            <div className="h-0.5 bg-[#c41230] mt-5 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
         </div>
     );
 };

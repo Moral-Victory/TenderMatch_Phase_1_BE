@@ -3,46 +3,98 @@ import { TenderCard } from '../components/TenderCard';
 import { Filter, Download, Database } from 'lucide-react';
 
 const allTenders: Tender[] = [
-    { id: '1', title: 'Generative AI Pipeline', organization: 'NeoCorp Global', deadline: '2026-03-15', matchScore: 98, status: 'Open' },
-    { id: '2', title: 'Quantum Encryption Module', organization: 'Cyberdyne Systems', deadline: '2026-04-01', matchScore: 89, status: 'Open' },
-    { id: '3', title: 'Neural Network Optimization', organization: 'Synapse Core', deadline: '2026-03-20', matchScore: 75, status: 'Closed' },
-    { id: '4', title: 'Distributed Ledger Core', organization: 'Hexagon FinTech', deadline: '2026-05-10', matchScore: 95, status: 'Open' },
-    { id: '5', title: 'Autonomous Fleet Analytics', organization: 'AeroDynamics', deadline: '2026-04-15', matchScore: 82, status: 'Open' },
+    { id: '1', title: 'AI-Driven Supply Chain Platform', organization: 'NeoCorp Global', deadline: '2026-03-15', matchScore: 96, status: 'Open' },
+    { id: '2', title: 'Cybersecurity Compliance Audit', organization: 'FinServe Capital', deadline: '2026-04-01', matchScore: 84, status: 'Open' },
+    { id: '3', title: 'Cloud Data Center Migration', organization: 'Synapse Technologies', deadline: '2026-03-20', matchScore: 72, status: 'Closed' },
+    { id: '4', title: 'Enterprise ERP Modernization', organization: 'Acme Industries', deadline: '2026-05-10', matchScore: 91, status: 'Open' },
+    { id: '5', title: 'Autonomous Fleet Management', organization: 'AeroDynamics Inc.', deadline: '2026-04-15', matchScore: 78, status: 'Open' },
+    { id: '6', title: 'Blockchain Traceability System', organization: 'Hexagon FinTech', deadline: '2026-06-01', matchScore: 88, status: 'Open' },
+];
+
+// PM-style vertical left navigation tabs
+const categories = [
+    'All Tenders',
+    'Safety & Compliance',
+    'Document Intelligence',
+    'Quality & Audit',
+    'Operational Analytics',
+    'Finance & Spend',
+    'AI Infrastructure',
 ];
 
 export const Tenders = () => {
     return (
-        <div className="space-y-8 relative">
-            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end bg-black/40 backdrop-blur-xl border border-white/5 p-8 rounded-3xl shadow-[0_0_40px_rgba(0,0,0,0.5)] relative overflow-hidden">
-                {/* Abstract background for header */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/20 blur-[80px] rounded-full pointer-events-none" />
-
-                <div className="relative z-10 flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-fuchsia-500/20 border border-white/10 flex items-center justify-center backdrop-blur-md shadow-[0_0_15px_rgba(99,102,241,0.2)]">
-                        <Database className="w-8 h-8 text-indigo-400" />
-                    </div>
-                    <div>
-                        <h1 className="text-3xl font-bold font-heading text-white tracking-tight">Tender Analysis</h1>
-                        <p className="text-gray-400 font-sans mt-1 max-w-md text-sm leading-relaxed">Cross-referenced database of active tenders ranked by machine learning suitability score.</p>
-                    </div>
-                </div>
-
-                <div className="mt-6 lg:mt-0 flex gap-3 relative z-10 w-full lg:w-auto">
-                    <button className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-all shadow-[0_4px_10px_rgba(0,0,0,0.3)]">
-                        <Filter className="w-4 h-4" />
-                        Parameters
-                    </button>
-                    <button className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-6 py-2.5 bg-indigo-600 rounded-xl text-sm font-medium text-white hover:bg-indigo-500 transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:shadow-[0_0_30px_rgba(99,102,241,0.6)] border border-indigo-400/50">
-                        <Download className="w-4 h-4" />
-                        Export CSV
-                    </button>
-                </div>
+        <div style={{ fontFamily: 'DM Sans' }}>
+            {/* Page header */}
+            <div className="mb-10">
+                <span className="pm-badge mb-3">A complete suite for tender intelligence</span>
+                <h1 className="text-4xl font-bold text-[#162f3e] mt-3 mb-2" style={{ fontFamily: 'Poppins' }}>
+                    Tender <span className="text-[#c41230]">Analysis</span>
+                </h1>
+                <p className="text-[#475569] text-base">AI-ranked tenders matched to your vendor profile in real-time.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
-                {allTenders.map(tender => (
-                    <TenderCard key={tender.id} tender={tender} />
-                ))}
+            {/* PM-style two-column: left vertical tabs + right content */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                {/* Left column: Vertical nav tiles like PM */}
+                <div className="lg:col-span-1 space-y-2">
+                    <div className="flex items-center justify-between mb-4">
+                        <Database className="w-4 h-4 text-[#c41230]" />
+                        <span className="text-xs text-slate-400 font-medium">Category Filter</span>
+                    </div>
+                    {categories.map((cat, i) => (
+                        <button
+                            key={cat}
+                            className={`w-full text-left px-5 py-4 rounded-xl border text-sm font-medium transition-all duration-200
+                ${i === 0
+                                    ? 'bg-[#162f3e] text-white border-[#162f3e] shadow-md'
+                                    : 'bg-white border-slate-200 text-[#475569] hover:border-slate-300 hover:bg-slate-50 hover:text-[#162f3e]'
+                                }`}
+                            style={{ fontFamily: 'DM Sans' }}
+                        >
+                            {cat}
+                        </button>
+                    ))}
+                </div>
+
+                {/* Right column: Tender cards grid */}
+                <div className="lg:col-span-3 space-y-6">
+                    {/* Toolbar */}
+                    <div className="flex items-center justify-between">
+                        <p className="text-sm text-[#475569]">
+                            Showing <span className="font-semibold text-[#162f3e]">{allTenders.length}</span> matched tenders
+                        </p>
+                        <div className="flex gap-3">
+                            <button className="pm-btn-secondary text-sm py-2 px-4">
+                                <Filter className="w-4 h-4" /> Parameters
+                            </button>
+                            <button className="pm-btn-primary text-sm py-2 px-5">
+                                <Download className="w-4 h-4" /> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Cards grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                        {allTenders.map(tender => (
+                            <TenderCard key={tender.id} tender={tender} />
+                        ))}
+                    </div>
+
+                    {/* Numbered result badges at the bottom — like PM numbered sequence */}
+                    <div className="pt-6 border-t border-slate-200">
+                        <div className="flex flex-wrap gap-3">
+                            {allTenders.map((t, i) => (
+                                <div key={t.id} className="flex items-center gap-2">
+                                    <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold bg-[#c41230]" style={{ fontFamily: 'Poppins' }}>
+                                        {i + 1}
+                                    </div>
+                                    <span className="text-xs text-[#475569] truncate max-w-[120px]" style={{ fontFamily: 'DM Sans' }}>{t.title.split(' ').slice(0, 3).join(' ')}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );

@@ -1,78 +1,96 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LayoutDashboard, FileText, User, BarChart, Users, Building, CreditCard, LifeBuoy, LogOut, Code2 } from 'lucide-react';
+import {
+    LayoutDashboard, FileText, User, BarChart2,
+    Users, Building2, CreditCard, LifeBuoy, LogOut,
+} from 'lucide-react';
+
+interface NavItem {
+    name: string;
+    href: string;
+    icon: React.ElementType;
+    roles: string[];
+}
+
+const navigation: NavItem[] = [
+    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, roles: ['USER', 'ADMIN1', 'CUSTOMER_SUPPORT'] },
+    { name: 'Tenders', href: '/tenders', icon: FileText, roles: ['USER', 'ADMIN1'] },
+    { name: 'Profile', href: '/profile', icon: User, roles: ['USER', 'ADMIN1'] },
+    { name: 'Analytics', href: '/analytics', icon: BarChart2, roles: ['ADMIN1'] },
+    { name: 'Users', href: '/users', icon: Users, roles: ['ADMIN1'] },
+    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, roles: ['SUPERADMIN'] },
+    { name: 'Organizations', href: '/admin/organizations', icon: Building2, roles: ['SUPERADMIN'] },
+    { name: 'Subscriptions', href: '/admin/subscriptions', icon: CreditCard, roles: ['SUPERADMIN'] },
+    { name: 'Support View', href: '/support/view/1', icon: LifeBuoy, roles: ['CUSTOMER_SUPPORT'] },
+];
 
 export const Sidebar = () => {
     const { user, hasRole, logout } = useAuth();
     const location = useLocation();
-
-    const navigation = [
-        { name: 'MatchMaker', href: '/dashboard', icon: LayoutDashboard, roles: ['USER', 'ADMIN1', 'CUSTOMER_SUPPORT'] },
-        { name: 'Tender Analysis', href: '/tenders', icon: FileText, roles: ['USER', 'ADMIN1'] },
-        { name: 'Vendor Profile', href: '/profile', icon: User, roles: ['USER', 'ADMIN1'] },
-        { name: 'Deep Analytics', href: '/analytics', icon: BarChart, roles: ['ADMIN1'] },
-        { name: 'Access Control', href: '/users', icon: Users, roles: ['ADMIN1'] },
-
-        // SUPERADMIN
-        { name: 'Platform Core', href: '/dashboard', icon: LayoutDashboard, roles: ['SUPERADMIN'] },
-        { name: 'Organizations', href: '/admin/organizations', icon: Building, roles: ['SUPERADMIN'] },
-        { name: 'Billing Configs', href: '/admin/subscriptions', icon: CreditCard, roles: ['SUPERADMIN'] },
-
-        // CUSTOMER_SUPPORT
-        { name: 'Support Tickets', href: '/support/view/1', icon: LifeBuoy, roles: ['CUSTOMER_SUPPORT'] },
-    ];
+    const filtered = navigation.filter(item => hasRole(item.roles as any));
 
     return (
-        <div className="flex h-full flex-col bg-black/40 backdrop-blur-2xl border-r border-white/5 w-64 shadow-2xl relative z-20">
-            <div className="flex items-center justify-start p-6 border-b border-white/5 gap-3">
-                <div className="bg-gradient-to-br from-indigo-500 to-violet-600 p-2 rounded-xl mt-1 shadow-[0_0_15px_rgba(99,102,241,0.5)]">
-                    <Code2 className="w-6 h-6 text-white" />
+        <aside className="flex flex-col h-full w-64 bg-white border-r border-slate-200 shadow-sm z-20 flex-shrink-0">
+            {/* Brand */}
+            <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-100">
+                {/* PM-style code logo */}
+                <div className="flex items-center justify-center w-9 h-9 rounded-md bg-[#162f3e]">
+                    <span className="text-white font-bold text-sm font-mono" style={{ fontFamily: 'Poppins' }}>≡</span>
                 </div>
                 <div>
-                    <h1 className="text-xl font-bold font-heading tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Parallel Minds</h1>
-                    <p className="text-[10px] uppercase font-mono tracking-widest text-indigo-400/80">TenderMatch AI</p>
+                    <p className="font-bold text-[#162f3e] leading-none" style={{ fontFamily: 'Poppins', fontSize: 15 }}>TenderMatch</p>
+                    <p className="text-[10px] text-[#c41230] font-medium mt-0.5" style={{ fontFamily: 'DM Sans' }}>Live & Listening!</p>
                 </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto py-6 px-4 custom-scrollbar">
-                <nav className="space-y-1">
-                    {navigation.filter(item => hasRole(item.roles as any)).map((item) => {
-                        const isActive = location.pathname === item.href || location.pathname.startsWith(item.href + '/');
-                        return (
-                            <Link
-                                key={item.name}
-                                to={item.href}
-                                className={`
-                  flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300 relative group overflow-hidden
-                  ${isActive
-                                        ? 'text-white bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] border border-white/10 glow-border'
-                                        : 'text-gray-400 hover:bg-white/5 hover:text-gray-200 border border-transparent'}
-                `}
-                            >
-                                {isActive && (
-                                    <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/20 to-transparent pointer-events-none" />
-                                )}
-                                <item.icon className={`mr-3 h-5 w-5 flex-shrink-0 transition-colors ${isActive ? 'text-indigo-400' : 'group-hover:text-indigo-300/70'}`} />
-                                {item.name}
-                            </Link>
-                        )
-                    })}
-                </nav>
-            </div>
+            {/* Nav items */}
+            <nav className="flex-1 py-4 px-3 overflow-y-auto space-y-1">
+                {filtered.map((item) => {
+                    const isActive = location.pathname === item.href || location.pathname.startsWith(item.href + '/');
+                    return (
+                        <Link
+                            key={item.name + item.href}
+                            to={item.href}
+                            className={`
+                flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200
+                ${isActive
+                                    ? 'bg-[#162f3e] text-white shadow-md'
+                                    : 'text-[#475569] hover:bg-slate-50 hover:text-[#162f3e]'}
+              `}
+                            style={{ fontFamily: 'DM Sans' }}
+                        >
+                            <item.icon
+                                className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-[#c41230]' : 'text-slate-400'}`}
+                            />
+                            {item.name}
+                            {isActive && (
+                                <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#c41230]" />
+                            )}
+                        </Link>
+                    );
+                })}
+            </nav>
 
-            <div className="p-4 border-t border-white/5 bg-gradient-to-b from-transparent to-black/50">
-                <div className="flex flex-col mb-4 p-4 rounded-xl border border-white/5 bg-white/[0.02]">
-                    <p className="text-sm font-medium text-white truncate">{user?.name}</p>
-                    <p className="text-xs text-indigo-400/70 uppercase tracking-widest font-mono mt-1 w-full">{user?.role}</p>
+            {/* User footer */}
+            <div className="border-t border-slate-100 p-4 space-y-3">
+                <div className="flex items-center gap-3 px-2 py-2 rounded-xl bg-slate-50 border border-slate-100">
+                    <div className="w-8 h-8 rounded-full bg-[#c41230] flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style={{ fontFamily: 'Poppins' }}>
+                        {user?.name?.charAt(0) ?? 'U'}
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#162f3e] truncate" style={{ fontFamily: 'Poppins' }}>{user?.name}</p>
+                        <p className="text-xs text-[#c41230] font-medium truncate" style={{ fontFamily: 'DM Sans' }}>{user?.role}</p>
+                    </div>
                 </div>
                 <button
                     onClick={logout}
-                    className="w-full flex justify-center items-center px-4 py-3 text-sm font-medium text-gray-400 hover:text-white hover:bg-red-500/20 rounded-xl transition-colors border border-transparent hover:border-red-500/30 group"
+                    className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-red-50 hover:text-[#c41230] transition-colors duration-200"
+                    style={{ fontFamily: 'DM Sans' }}
                 >
-                    <LogOut className="mr-2 h-4 w-4 group-hover:text-red-400 transition-colors" />
-                    Disconnect
+                    <LogOut className="w-4 h-4" />
+                    Sign Out
                 </button>
             </div>
-        </div>
+        </aside>
     );
 };
