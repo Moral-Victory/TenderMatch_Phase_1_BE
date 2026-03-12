@@ -5,6 +5,7 @@ import { RoleProtectedRoute } from './components/RoleProtectedRoute';
 import { Layout } from './components/Layout';
 
 import { Login } from './pages/Login';
+import { Register } from './pages/Register';
 import { Dashboard } from './pages/Dashboard';
 import { Tenders } from './pages/Tenders';
 import {
@@ -17,9 +18,11 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          {/* Public Route */}
+          {/* Public Routes */}
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/" element={<Navigate to="/login" replace />} />
+
 
           {/* Protected Routes Wrapper */}
           <Route element={<ProtectedRoute />}>

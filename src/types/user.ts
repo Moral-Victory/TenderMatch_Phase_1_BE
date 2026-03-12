@@ -1,9 +1,11 @@
 export type Role = 'USER' | 'ADMIN1' | 'SUPERADMIN' | 'CUSTOMER_SUPPORT';
 
 export interface User {
-    id: number;
+    id: string;
     name: string;
     email: string;
     role: Role;
-    orgId?: number;
+    org_id?: string;
+    preferences?: Record<string, unknown>;
 }
+
